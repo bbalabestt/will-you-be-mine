@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-playfair: "Playfair Display", serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-dm-mono: "DM Mono", monospace;
+
+  --color-blush: #FFF0F5;
+  --color-petal: #FFD6E7;
+  --color-pink: #FFB6C8;
+  --color-rose: #FF6B9D;
+  --color-deep-rose: #E8457A;
+  --color-cream: #FFF8F0;
+  --color-warm-white: #FFFCFA;
+  --color-text-dark: #2D1F26;
+  --color-text-mid: #6B4459;
+  --color-text-light: #B07A96;
+}
+
+@layer base {
+  :root {
+    --blush: #FFF0F5;
+    --petal: #FFD6E7;
+    --pink: #FFB6C8;
+    --rose: #FF6B9D;
+    --deep-rose: #E8457A;
+    --cream: #FFF8F0;
+    --warm-white: #FFFCFA;
+    --text-dark: #2D1F26;
+    --text-mid: #6B4459;
+    --text-light: #B07A96;
+    --glass: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 182, 200, 0.4);
+    --shadow: rgba(232, 69, 122, 0.15);
+  }
+
+  body {
+    @apply font-dm-sans text-text-dark;
+    background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EE 40%, #FFF8F0 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-playfair;
+  }
+}
+
+.letter-text {
+  font-family: var(--font-playfair);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 2;
+  color: var(--text-dark);
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sakura-petal {
+  position: fixed;
+  top: -10%;
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+  animation: fall linear infinite;
+}
+
+.btn-primary {
+  @apply bg-rose text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(255,107,157,0.4)];
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.2s ease-in-out 0s 2;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
